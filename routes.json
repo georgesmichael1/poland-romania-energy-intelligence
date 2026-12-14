@@ -1,0 +1,79 @@
+{
+ "meta": {
+  "updated": "2026-12-14T08:20:00+02:00"
+ },
+ "routes": [
+  {
+   "country": "PL",
+   "route": "RES auction (CfD-style, 15-year)",
+   "pays": "The bid price per MWh, indexed; 2026 solar cleared at PLN 180-327.77 against a PLN 389 reference",
+   "who": "New installations only; auction by technology band",
+   "status": "Annual; 2026 round ran 9-10 Nov and only two of seven auctions resolved",
+   "read": "Priced at or below forward capture, so it buys certainty, not margin",
+   "fact": "pl-auction-2026-price"
+  },
+  {
+   "country": "PL",
+   "route": "Capacity market",
+   "pays": "PLN per kW-year for availability; 2030 delivery cleared at PLN 465.02/kW-yr",
+   "who": "Capacity market units, including foreign units and demand response",
+   "status": "No main auction in 2026; quarterly additional auctions for 2028",
+   "read": "Still pays gas and demand response; batteries de-rated to 13.39%",
+   "fact": "pl-cm-kwd-2030"
+  },
+  {
+   "country": "PL",
+   "route": "Merchant and corporate PPA",
+   "pays": "Day-ahead plus balancing; 10-year solar capture assessed at EUR 63.5/MWh, wind EUR 80.4/MWh",
+   "who": "Any generator; PPA needs a creditworthy offtaker",
+   "status": "83 corporate PPAs signed; third-largest PPA market in Europe in 2025",
+   "read": "The route that actually finances a Polish project today",
+   "fact": "pl-ppa-pl"
+  },
+  {
+   "country": "PL",
+   "route": "Balancing and reserve services",
+   "pays": "PSE reserve contracts; a two-hour battery earned EUR 442k/MW/yr to Sep 2026",
+   "who": "Pre-qualified units",
+   "status": "PSE buys 1.8 GW of reserve; revenue modelled to fall 63% by mid-2028",
+   "read": "A rent with a hard ceiling, not a growth market",
+   "fact": "pl-bess-rev"
+  },
+  {
+   "country": "RO",
+   "route": "CfD (two-sided, 15-year)",
+   "pays": "Strike price; round II solar averaged EUR 40.46/MWh, wind about EUR 73.80/MWh",
+   "who": "New onshore wind and solar through Transelectrica auctions",
+   "status": "Three rounds done; about 740 MW of quota left; no fourth round in the register",
+   "read": "Priced at forward capture, and it does not pay for stored energy",
+   "fact": "ro-cfd-r2"
+  },
+  {
+   "country": "RO",
+   "route": "Merchant and PPA",
+   "pays": "Day-ahead PZU; 2026 averaged EUR 155/MWh but 10-year solar capture is assessed at EUR 40.4/MWh",
+   "who": "Any generator with a connection",
+   "status": "Deep spot market, thin long-term corporate market by comparison",
+   "read": "The only route left for new solar, and it must be underwritten on forward capture",
+   "fact": "ro-ppa-pl"
+  },
+  {
+   "country": "RO",
+   "route": "Storage state aid",
+   "pays": "Capital grant, capped at EUR 69,000/MWh and EUR 15m per company",
+   "who": "Stand-alone storage projects",
+   "status": "Call closed 30 Oct 2026, 13.4 times oversubscribed",
+   "read": "Where Romania's firm-capacity money is going, and it is not solar",
+   "fact": "ro-storage-call"
+  },
+  {
+   "country": "RO",
+   "route": "Capacity market",
+   "pays": "Nothing: no capacity remuneration mechanism operates",
+   "who": "-",
+   "status": "Energy-only market",
+   "read": "No fixed payment for firmness; batteries earn merchant and balancing only",
+   "fact": "ro-no-cm"
+  }
+ ]
+}
