@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updated": "2026-12-14T08:20:00+02:00"
+  "updated": "2026-12-14T08:40:00+02:00"
  },
  "news": [
   {
@@ -155,6 +155,72 @@
    "why": "Depth of corporate offtake is what lets a Polish project be built without an auction.",
    "source_name": "PAP MediaRoom",
    "source_url": "https://pap-mediaroom.pl/biznes-i-finanse/siodme-miejsce-polski-w-ue-pod-wzgledem-wolumenu-zawieranych-umow-cppa-oznacza",
+   "checked": "2026-12-14"
+  },
+  {
+   "id": "n-pl-statkraft",
+   "date": "2026-12-07",
+   "country": "PL",
+   "headline": "Statkraft takes the price risk on 500 MWp of R.Power solar and tolls a 1 GWh battery",
+   "what": "PPAs cover 200 MW of operating solar for 8 and 11 years and a permitted 300 MWp development for 8 years; a 10-year tolling contract covers a 250 MW / 1 GWh battery to 2038.",
+   "why": "A bankable offtake market now exists for both solar and storage in Poland, which is what makes a build case work without an auction.",
+   "source_name": "Energy Storage News",
+   "source_url": "https://www.ess-news.com/2026/12/08/r-power-signs-tolling-deal-with-statkraft-for-1-gwh-polish-battery/",
+   "checked": "2026-12-14"
+  },
+  {
+   "id": "n-ro-polenergia",
+   "date": "2026-12-14",
+   "country": "RO",
+   "headline": "Polenergia raises EUR 800m to build 685.6 MW of wind in Tulcea",
+   "what": "The Polish private utility is borrowing to construct the portfolio it bought from Naxxar in 2023, held through Wind Farm Four and seven SPVs with grid connection conditions.",
+   "why": "A Polish IPP is already executing the Romanian route this read recommends, buying the connection rather than bidding for it, which cuts against a simple Poland-now-Romania-later line.",
+   "source_name": "Profit.ro",
+   "source_url": "https://www.profit.ro/povesti-cu-profit/energie/investitii-romania-miliardar-polonez-cea-mare-companie-energie-capital-privat-polonia-polenergia-controlata-sebastian-kulczyk-vrea-imprumute-800-milioane-euro-proiecte-eoliene-686-mw-tulcea-23048592",
+   "checked": "2026-12-14"
+  },
+  {
+   "id": "n-ro-oug",
+   "date": "2026-12-02",
+   "country": "RO",
+   "headline": "Romania drafts a 2027 centralised purchase mechanism",
+   "what": "The draft emergency ordinance would run from 1 January to 31 December 2027, with producers of 5 MW and above selling into it and non-household buyers above 70 GWh a year joining voluntarily; volumes go to the highest bids and the spread is shared among producers.",
+   "why": "If it passes, a new Romanian project's offtake could be partly state-mediated for a year, which changes who the counterparty is and what merchant exposure means.",
+   "source_name": "Mediafax",
+   "source_url": "https://www.mediafax.ro/economic/ministerul-energiei-propune-ca-energia-sa-fie-cumparata-centralizat-anul-viitor-ca-sa-tina-in-frau-pretul-facturilor-pentru-marii-consumatori-industriali-cum-ar-functiona-mecanismul-23853485",
+   "checked": "2026-12-14"
+  },
+  {
+   "id": "n-ro-dec9",
+   "date": "2026-12-09",
+   "country": "RO",
+   "headline": "Romanian day-ahead clears EUR 320.79/MWh for 9 December",
+   "what": "Baseload EUR 320.79, peak EUR 347.97 and off-peak EUR 293.60, with a high of EUR 472.01 in hour 17 and a low of EUR 87.33 in hour 11.",
+   "why": "A single day at this level shows how much of the Romanian merchant case rests on scarcity hours rather than the average.",
+   "source_name": "3e-news",
+   "source_url": "https://3e-news.net/en/a/view/75161/electricity-prices-on-the-european-exchanges-decrease-on-9-december",
+   "checked": "2026-12-14"
+  },
+  {
+   "id": "n-ro-cce",
+   "date": "2026-11-10",
+   "country": "RO",
+   "headline": "CCE sells a 766 MWp Romanian solar portfolio and its local platform",
+   "what": "Seven photovoltaic projects plus the Romanian team go to Zephyrus Wing Energies.",
+   "why": "Consolidators are buying platforms, not just projects, which is the exit a mid-size IPP would face.",
+   "source_name": "CCE Holding",
+   "source_url": "https://www.cce-holding.com/en/news/cce-sells-romanian-renewable-energy-portfolio-and-platform-to-zephyrus-wing-energies/",
+   "checked": "2026-12-14"
+  },
+  {
+   "id": "n-ro-renalfa",
+   "date": "2026-12-04",
+   "country": "RO",
+   "headline": "Renalfa takes full ownership of the 174 MWp Studina solar park and funds a battery",
+   "what": "It bought the remaining 74.5% from China Huadian and CWP Europe; Raiffeisen financing also funds a 120 MW / 250 MWh co-located battery.",
+   "why": "Hybridisation of operating Romanian solar is where the storage money is going, ahead of any new connection.",
+   "source_name": "PortSEurope, Renalfa press release",
+   "source_url": "https://www.portseurope.com/renalfa-ipp-acquires-100-of-174-mwp-studina-pv-plus-bess-park-in-romania/",
    "checked": "2026-12-14"
   }
  ]
