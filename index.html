@@ -146,6 +146,8 @@ pages.overview=()=>`
   <p>The connection is the scarce thing and it is now priced: zero MW offered before 2032, starting prices of EUR 136,000-719,000/MW, a EUR 20,000/MW bid bond and a 20% connection guarantee. A 50 MW project pays EUR 6.8m to 36m for the right to connect before it buys a panel. The CfD, the one route that made Romanian solar bankable, is nearly exhausted at about 740 MW of quota with no fourth round scheduled, and its strikes sit at the forward capture price (EUR 36.69-45.98 against EUR 40.4 assessed), so it hedges rather than pays. Enter only by buying a live connection position with a commissioning date before the 2032 wall, and only if the case survives forward capture, not the EUR 155/MWh 2026 average.</p></div>
   <div class="answer"><h4>When, if you can only pick one</h4>
   <p>Poland first, through 2027: originate or buy early-stage wind and solar-plus-storage, take the connection while conditions are being reissued, and build against a corporate PPA rather than the auction. Romania is a 2027 decision, after the grid auction's first clearing prices and the February 2027 application window show what capacity actually costs; the trigger to move is a portfolio with signed connection contracts and commissioning dates before 2032, at a price that leaves the forward capture case intact.</p></div>
+  <div class="answer" style="border-left-color:#b7791f"><h4>What cuts against it</h4>
+  <p>Polenergia, the largest privately held Polish utility, is raising EUR 800m to build 685.6 MW of wind in Tulcea, the portfolio it bought from Naxxar in 2023. A Polish IPP is already executing the Romanian route this read recommends, buying the connection instead of bidding for it, so the best Romanian positions are being taken while the auction offers nothing before 2032. The answer is not "Poland yes, Romania no"; it is that Romania is only accessible through an acquisition, and the competition for those positions is Polish and Greek utilities, not local developers.</p></div>
   ${src(['pl-ppa-pl','pl-grid-released','pl-auction-2026-price','ro-grid-zero','ro-grid-price','ro-cfd-quota'])}
 </div>
 <div class="grid">
@@ -227,6 +229,14 @@ ${src(['pl-auction-2026-price','pl-cm-kwd-2030','ro-cfd-r2','ro-storage-call'])}
 <tr><td>Capacity available before 2028</td><td class="num">80+ GW released</td><td class="num">0 MW offered</td><td><a href="${byId('pse-uc84').source_url}" target="_blank" rel="noopener">PSE</a>, <a href="${byId('momentum-grid').source_url}" target="_blank" rel="noopener">Momentum</a></td></tr>
 </tbody></table></div>`;
 
+pages.players=()=>`
+<div class="card"><h3>Who is buying and building</h3><div class="hint">Deals and offtake signed in the last twelve months, with the terms that were published.</div>
+${factTable(['pl-statkraft-solar','pl-statkraft-bess','pl-axpo-bess','pl-rtb-cost','pl-rtb-multiple','ro-polenergia-raise','ro-polenergia-entry','ro-cce-sale','ro-ppc-buy','ro-renalfa','ro-scatec'])}
+<div class="hint" style="margin-top:8px">What this says for a mid-size IPP: in Poland the counterparties for offtake are utilities and traders (Statkraft, Axpo), and a ready-to-build project costs about USD 1.1m/MW to build against development multiples near USD 0.07m/MW. In Romania the buyers are consolidators taking whole platforms (CCE to Zephyrus, PPC, Renalfa, Scatec), and the entry ticket is an existing connection position.</div></div>
+<div class="card"><h3>Policy still moving</h3>
+${factTable(['ro-oug','pl-grid-validity','pl-cm-nomain','ro-grid-auth','ro-cfd-quota'])}
+<div class="hint" style="margin-top:8px">The Romanian draft ordinance is the one to watch: a temporary centralised purchase mechanism for 2027 would put a state-mediated buyer between producers and large consumers, and it is still in consultation.</div></div>`;
+
 pages.news=()=>`
 <div class="card"><h3>News log</h3><div class="hint">Newest first. Each item says what happened and why it changes the entry read.</div>
 ${state.news.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<div class="news"><div class="d">${esc(x.date)} · <span class="pill ${x.country==='PL'?'pl':'ro'}">${x.country}</span></div><div class="h">${esc(x.headline)}</div><div class="w">${esc(x.what)}</div><div class="y">Why it matters: ${esc(x.why)}</div><div class="src"><a href="${x.source_url}" target="_blank" rel="noopener">${esc(x.source_name)}</a></div></div>`).join('')}</div>`;
@@ -258,7 +268,7 @@ pages.sources=()=>{
 };
 
 const nav=[
-  ['Overview','overview'],['Poland','poland'],['Romania','romania'],['Compare','compare'],['News log','news'],['Cautions','cautions'],['Sources','sources']
+  ['Overview','overview'],['Poland','poland'],['Romania','romania'],['Compare','compare'],['Players','players'],['News log','news'],['Cautions','cautions'],['Sources','sources']
 ];
 function go(k){
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
