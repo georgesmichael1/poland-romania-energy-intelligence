@@ -1,0 +1,31 @@
+{
+ "meta": {
+  "updated": "2026-12-14T08:20:00+02:00"
+ },
+ "tests": [
+  {
+   "test": "Revenue per MWh",
+   "pl": "CfD clears at or below forward capture (solar capture EUR 63.5/MWh against auction bids from PLN 180/MWh); wind capture EUR 80.4/MWh against bids up to PLN 320/MWh.",
+   "ro": "Solar CfD strikes EUR 36.69-45.98 against a forward capture of EUR 40.4: the contract is a hedge at fair value, not a premium. Wind capture EUR 75.7 against strikes EUR 59.95-79.50.",
+   "verdict": "Neither market pays a premium for solar. Wind is the better-priced asset in both."
+  },
+  {
+   "test": "Connection right",
+   "pl": "Cheap and being reallocated: PLN 30/kW deposit for the first 100 MW, conditions valid one year, 80+ GW released in six months.",
+   "ro": "Expensive and rationed: zero MW offered before 2032, EUR 136,000-719,000/MW starting prices, EUR 20,000/MW bond, 20% connection guarantee.",
+   "verdict": "Poland's entry ticket is a deposit; Romania's is a capital cost comparable to the asset."
+  },
+  {
+   "test": "Development and permitting",
+   "pl": "Environmental decision first, then building permit; onshore wind held to a 700 m setback; 2026 package would allow parallel planning and environmental steps.",
+   "ro": "ATR, connection contract and ANRE establishment authorisation in a chain, with 12 months to obtain authorisation or lose the ATR; 12.15 GW of storage already holds building permits.",
+   "verdict": "Poland rewards origination; Romania rewards buying an existing position before the authorisation deadline bites."
+  },
+  {
+   "test": "Exit and finance",
+   "pl": "An active RTB market with a wide bid-ask (buyers EUR 52,800-97,800/MWp, sellers EUR 113,800-204,040/MWp in H2 2024); banks finance storage against tolling or floor contracts.",
+   "ro": "Consolidation is running: Renalfa bought CCE's 293 MWp project and GEK Terna bought a solar-plus-storage park; the scarce asset is the connection, so exits are priced off it.",
+   "verdict": "Poland exits on paper quality; Romania exits on the connection right."
+  }
+ ]
+}
