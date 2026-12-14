@@ -1,0 +1,161 @@
+{
+ "meta": {
+  "updated": "2026-12-14T08:20:00+02:00"
+ },
+ "news": [
+  {
+   "id": "n-pl-cm",
+   "date": "2025-12-11",
+   "country": "PL",
+   "headline": "Capacity market 2030 main auction clears at PLN 465.02/kW-yr",
+   "what": "198 capacity market units won contracts for delivery in 2030; obligations total 6,887.64 MW and the price for Polish units was PLN 465.02/kW/yr, against PLN 223.77/kW/yr reported for the previous auction.",
+   "why": "The price rose because batteries were de-rated to 13.39%, so a battery now sells a seventh of its megawatts into the auction and must earn the rest elsewhere.",
+   "source_name": "Energy Regulatory Office (URE)",
+   "source_url": "https://www.ure.gov.pl/en/communication/news/504,The-President-of-URE-announces-the-final-results-of-the-main-capacity-market-auc.html",
+   "checked": "2026-12-14"
+  },
+  {
+   "id": "n-pl-kwd",
+   "date": "2025-12-30",
+   "country": "PL",
+   "headline": "Battery de-rating cut to 13.39% for the 2030 auction",
+   "what": "Batteries took about 685 MW of obligation, which corresponds to roughly 5.1 GW of physical capacity; gas projects took about 2.4 GW.",
+   "why": "The capacity market has stopped being the basis of a battery business case in Poland.",
+   "source_name": "Energy Storage News (pv magazine)",
+   "source_url": "https://www.ess-news.com/2025/12/30/poland-downgrades-bess-availability-plummets-total-awards-in-capacity-market-auction/",
+   "checked": "2026-12-14"
+  },
+  {
+   "id": "n-pl-auction2026",
+   "date": "2026-11-16",
+   "country": "PL",
+   "headline": "2026 RES auctions award 1.8 GW of solar at PLN 180-327.77/MWh",
+   "what": "Two of seven auctions resolved, contracting 17.7 TWh for more than PLN 5.5bn, about a third of the volume offered; solar prices sat well under the PLN 389/MWh reference.",
+   "why": "A CfD in Poland is now priced close to, or below, what solar earns on the market, so the auction is a hedge rather than a premium.",
+   "source_name": "pv magazine",
+   "source_url": "https://www.pv-magazine.com/2026/11/17/poland-awards-1-81-gw-of-solar-in-latest-renewables-auctions/",
+   "checked": "2026-12-14"
+  },
+  {
+   "id": "n-pl-grid",
+   "date": "2026-12-01",
+   "country": "PL",
+   "headline": "Grid act frees more than 80 GW of connection capacity in six months",
+   "what": "PSE reports application processing a third faster, 233 connection conditions lapsed for unpaid deposits (25.5 GW storage, 12 GW PV, 15.4 GW wind) and 88 withdrawals releasing about 6 GW.",
+   "why": "The connection, not the land, was the scarce input in Poland; it is being reallocated now, which is a window for a developer with capital.",
+   "source_name": "PSE (Polish TSO)",
+   "source_url": "https://www.pse.pl/biuro-prasowe/aktualnosci/-/asset_publisher/fwWgbbtxcZUt/content/ustawa-sieciowa-przynosi-efekty-pse-podsumowuja-pol-roku-dzialania-uc84",
+   "checked": "2026-12-14"
+  },
+  {
+   "id": "n-pl-nov",
+   "date": "2026-12-12",
+   "country": "PL",
+   "headline": "Polish spot price above PLN 1,000/MWh in November",
+   "what": "The monthly spot average exceeded PLN 1,000/MWh for the first time since August 2022, up 43% on October, with PLN 1,423.20/MWh at the start of December.",
+   "why": "Merchant revenue in Poland is high now, which flatters any project case built on today's spot rather than on forward capture.",
+   "source_name": "WysokieNapiecie.pl",
+   "source_url": "https://www.wnp.pl/energia/wzrost-o-43-i-101-proc-ceny-pradu-w-polsce-wystrzelily-co-sie-stalo,1129282.html",
+   "checked": "2026-12-14"
+  },
+  {
+   "id": "n-pl-bessrev",
+   "date": "2026-11-05",
+   "country": "PL",
+   "headline": "Polish battery benchmark earns EUR 442k/MW/yr, seen falling 63% by mid-2028",
+   "what": "92% of that revenue came from balancing services; PSE buys 1.8 GW of reserve capacity and Modo expects a two-hour battery to earn EUR 165k/MW/yr by mid-2028.",
+   "why": "Storage revenue in Poland is a reserve-market rent with a visible ceiling, not a durable arbitrage business yet.",
+   "source_name": "Modo Energy",
+   "source_url": "https://modoenergy.com/research/en/poland-bess-market-outlook-2026-reserves-revenue-grid-reform",
+   "checked": "2026-12-14"
+  },
+  {
+   "id": "n-ro-cfd2",
+   "date": "2025-08-13",
+   "country": "RO",
+   "headline": "Romania's second CfD round awards 2.75 GW",
+   "what": "1,488 MW of solar at an average EUR 40.46/MWh (range EUR 35.50-45.20 against a EUR 73 ceiling) and 1,263 MW of wind at about EUR 73.80/MWh.",
+   "why": "Solar cleared at a price close to the forward capture price, so the CfD transferred risk without adding much revenue.",
+   "source_name": "pv magazine",
+   "source_url": "https://www.pv-magazine.com/2025/08/13/romanias-second-renewables-auction-awards-1-4-gw-of-solar-at-average-price-of-e40-46-mwh/",
+   "checked": "2026-12-14"
+  },
+  {
+   "id": "n-ro-cfd3",
+   "date": "2025-12",
+   "country": "RO",
+   "headline": "Third CfD round is wind-only and small",
+   "what": "Nine wind contracts at EUR 59.95-74.89/MWh; the ministry's remaining state-aid quota after three rounds is about 740 MW and no fourth round is in the register.",
+   "why": "The CfD pipeline in Romania is nearly exhausted, so a new solar project there should be underwritten as merchant.",
+   "source_name": "MitOS / Ariadne Labs, CfD guide",
+   "source_url": "https://ariadnelabs.eu/guides/cfd-auctions-romania.html",
+   "checked": "2026-12-14"
+  },
+  {
+   "id": "n-ro-grid",
+   "date": "2026-11-13",
+   "country": "RO",
+   "headline": "First grid capacity auction offers nothing before 2032",
+   "what": "Capacity offered for 2028-2031 was zero in all ten zones; 1,566 MW was offered from 2032 to 2037 at starting prices of EUR 136,000-719,000/MW, with a EUR 20,000/MW participation guarantee.",
+   "why": "In Romania the connection right is the scarce asset and it is now priced. A new entrant pays for it or buys a project that already holds one.",
+   "source_name": "Momentum Energy",
+   "source_url": "https://momentumenergy.ro/en/insights/romania-411-eur-spot-zero-grid-capacity/",
+   "checked": "2026-12-14"
+  },
+  {
+   "id": "n-ro-spot",
+   "date": "2026-11-13",
+   "country": "RO",
+   "headline": "Romanian spot hits EUR 411/MWh while grid capacity runs out",
+   "what": "The day-ahead price reached about EUR 411/MWh on 10 November; the week of 2-8 November averaged EUR 293.33/MWh.",
+   "why": "High spot is a scarcity signal, not an entry case: the same market offers no connection before 2032.",
+   "source_name": "Momentum Energy",
+   "source_url": "https://momentumenergy.ro/en/insights/romania-411-eur-spot-zero-grid-capacity/",
+   "checked": "2026-12-14"
+  },
+  {
+   "id": "n-ro-reform",
+   "date": "2026-05-25",
+   "country": "RO",
+   "headline": "Romania rewrites grid connection: guarantees up, deadlines enforced",
+   "what": "ANRE Orders 15/2026 and 16/2026 raised the connection guarantee from 5% to 20% of the tariff, required a EUR 30/kW guarantee for the establishment authorisation, and void ATRs where authorisation is not obtained within 12 months.",
+   "why": "Paper positions that used to be cheap to hold now cost money and expire, which may release capacity before the 2032 auction horizon.",
+   "source_name": "STG Nations Energy",
+   "source_url": "https://www.stg-nations.com/insights/anre-order-15-2026",
+   "checked": "2026-12-14"
+  },
+  {
+   "id": "n-ro-storage",
+   "date": "2026-10-30",
+   "country": "RO",
+   "headline": "Stand-alone storage call oversubscribed 13.4 times",
+   "what": "66 applications and 241 drafts requested RON 10.57bn against a EUR 150m scheme; aid is capped at EUR 69,000/MWh and EUR 15m per company, for at least 2,174 MWh.",
+   "why": "Romania is paying for storage directly, outside the CfD, which is where the firm-capacity money sits.",
+   "source_name": "Momentum Energy",
+   "source_url": "https://momentumenergy.ro/en/insights/romania-411-eur-spot-zero-grid-capacity/",
+   "checked": "2026-12-14"
+  },
+  {
+   "id": "n-pl-invl",
+   "date": "2026-03-24",
+   "country": "PL",
+   "headline": "INVL sells its Polish development portfolio and moves capital to Romania",
+   "what": "The fund sold 33.3 MW of Polish solar projects to Airengy for EUR 23.7m and said the proceeds would develop its Romanian pipeline.",
+   "why": "A development-stage market exists in both countries, and at least one fund prefers Romanian development to Polish today.",
+   "source_name": "Invalda INVL",
+   "source_url": "https://invaldainvl.com/en/news/invl-renewable-energy-fund-i-signs-agreement-for-the-sale-of-projects-under-development-in-poland/",
+   "checked": "2026-12-14"
+  },
+  {
+   "id": "n-pl-ppa",
+   "date": "2026-09-25",
+   "country": "PL",
+   "headline": "Poland becomes the third-largest PPA market in Europe",
+   "what": "83 corporate PPAs had been signed in Poland by September 2026, and 2025 was a record year by volume.",
+   "why": "Depth of corporate offtake is what lets a Polish project be built without an auction.",
+   "source_name": "PAP MediaRoom",
+   "source_url": "https://pap-mediaroom.pl/biznes-i-finanse/siodme-miejsce-polski-w-ue-pod-wzgledem-wolumenu-zawieranych-umow-cppa-oznacza",
+   "checked": "2026-12-14"
+  }
+ ]
+}
