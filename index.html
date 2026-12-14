@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poland and Romania: entry read for a renewables IPP</title>
+<style>
+  :root{
+    --bg:#f4f6f8; --card:#ffffff; --ink:#1b2430; --muted:#6b7785; --line:#e2e7ec;
+    --pl:#b23a48; --pl2:#e59aa4; --ro:#2b6cb0; --ro2:#8fb8dd; --ok:#2f855a; --warn:#b7791f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  #app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+  aside{background:#fff;border-right:1px solid var(--line);padding:18px 14px;position:sticky;top:0;height:100vh}
+  aside h1{font-size:15px;margin:0 0 2px}
+  aside .sub{font-size:11px;color:var(--muted);margin-bottom:16px}
+  nav button{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 10px;border-radius:8px;font:inherit;color:var(--ink);cursor:pointer;margin-bottom:2px}
+  nav button:hover{background:#f0f3f6}
+  nav button.on{background:#1b2430;color:#fff}
+  nav .grp{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px;padding-left:10px}
+  main{padding:18px 22px 44px;max-width:1180px}
+  header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;gap:16px;flex-wrap:wrap}
+  header h2{margin:0;font-size:20px}
+  header .meta{font-size:12px;color:var(--muted)}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 13px}
+  .kpi .lab{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .kpi .val{font-size:21px;font-weight:650;margin:4px 0 2px;line-height:1.15}
+  .kpi .sub{font-size:11.5px;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .grid.one{grid-template-columns:1fr}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 15px;margin-bottom:12px}
+  .card h3{margin:0 0 4px;font-size:14px}
+  .card p{margin:7px 0}
+  .hint{font-size:11.5px;color:var(--muted);margin:2px 0 8px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{text-align:left;font-weight:600;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.03em;border-bottom:1px solid var(--line);padding:6px 6px}
+  td{padding:6px 6px;border-bottom:1px solid #eef1f4;vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .src{font-size:10.5px;color:var(--muted);margin-top:8px;line-height:1.5}
+  .src a{color:#3b5a7a}
+  .pill{display:inline-block;font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:99px;letter-spacing:.03em}
+  .pill.pl{background:#fbe9ec;color:var(--pl)}
+  .pill.ro{background:#e8f0f9;color:var(--ro)}
+  .pill.ok{background:#e6f4ec;color:var(--ok)}
+  .pill.warn{background:#fdf3e2;color:var(--warn)}
+  ul.list{margin:6px 0 0;padding-left:18px}
+  ul.list li{margin:5px 0}
+  .answer{border-left:3px solid var(--pl);padding:2px 0 2px 12px;margin:10px 0}
+  .answer.ro{border-left-color:var(--ro)}
+  .answer h4{margin:0 0 3px;font-size:13.5px}
+  .news{border-bottom:1px solid #eef1f4;padding:9px 0}
+  .news:last-child{border-bottom:0}
+  .news .d{font-size:11px;color:var(--muted)}
+  .news .h{font-weight:600;margin:1px 0 3px}
+  .news .w{font-size:12.5px}
+  .news .y{font-size:12px;color:#3b4a5a;margin-top:3px}
+  .chart{display:block;width:100%}
+  .chart text{font-size:10px;fill:#6b7785}
+  footer{font-size:11px;color:var(--muted);margin-top:18px}
+  @media(max-width:900px){#app{grid-template-columns:1fr}aside{position:static;height:auto}.kpis{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside>
+    <h1>Poland &amp; Romania</h1>
+    <div class="sub">Entry read for a renewables IPP<br><span id="updated">loading</span></div>
+    <nav id="nav"></nav>
+  </aside>
+  <main>
+    <header><h2 id="title"></h2><div class="meta" id="stamp"></div></header>
+    <div id="view"></div>
+    <footer>Every figure links to the page it came from, with the date it was checked. No figure is our own sum or projection. Nothing here is an offer or a timetable.</footer>
+  </main>
+</div>
+<script>
+const state={facts:[],news:[],routes:[],tests:[],breakers:[]};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const byId=id=>state.facts.find(x=>x.id===id)||{};
+const bySec=(c,s)=>state.facts.filter(x=>x.country===c&&x.section===s);
+const fmt=n=>typeof n==='number'?n.toLocaleString('en-US'):n;
+
+async function load(){
+  const [f,n,r,t,b]=await Promise.all(['facts.json','news.json','routes.json','tests.json','breakers.json']
+    .map(u=>fetch(u,{cache:'no-store'}).then(x=>x.json())));
+  state.facts=f.facts; state.news=n.news; state.routes=r.routes; state.tests=t.tests; state.breakers=b.breakers;
+  $('#updated').textContent='updated '+new Date(f.meta.updated).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+  $('#stamp').textContent=f.facts.length+' figures, '+n.news.length+' news items, checked '+f.meta.checked;
+}
+
+function src(ids){
+  const seen=new Set(), out=[];
+  ids.forEach(id=>{const f=byId(id); if(f.source_url&&!seen.has(f.source_url)){seen.add(f.source_url);out.push(`<a href="${f.source_url}" target="_blank" rel="noopener">${esc(f.source_name)}</a>`);}});
+  return out.length?`<div class="src">Source: ${out.join(' · ')}</div>`:'';
+}
+function factTable(ids){
+  return `<table><thead><tr><th>Figure</th><th class="num">Value</th><th>Unit</th><th>Period</th><th>Source</th></tr></thead><tbody>
+  ${ids.map(id=>{const f=byId(id); return `<tr><td>${esc(f.metric)}${f.note?`<div class="hint" style="margin:2px 0 0">${esc(f.note)}</div>`:''}</td><td class="num">${esc(f.value)}</td><td>${esc(f.unit)}</td><td>${esc(f.period)}</td><td><a href="${f.source_url}" target="_blank" rel="noopener">${esc(f.source_name)}</a></td></tr>`}).join('')}
+  </tbody></table>`;
+}
+
+/* bar chart: label + value, optional second series as text */
+function bars(rows,opts={}){
+  const w=opts.w||640,h=opts.h||200,pad={t:16,r:10,b:46,l:64};
+  const max=Math.max(...rows.map(r=>Math.abs(r.v)),1);
+  const bw=(w-pad.l-pad.r)/rows.length;
+  const y=v=>h-pad.b-(Math.abs(v)/max)*(h-pad.t-pad.b);
+  let s=`<svg class="chart" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet">`;
+  [0,.5,1].forEach(t=>{const yy=h-pad.b-t*(h-pad.t-pad.b);s+=`<line x1="${pad.l}" x2="${w-pad.r}" y1="${yy}" y2="${yy}" stroke="#e8ecf0"/>`;s+=`<text x="${pad.l-8}" y="${yy+3}" text-anchor="end">${fmt(Math.round(max*t))}</text>`;});
+  rows.forEach((r,i)=>{
+    const x=pad.l+i*bw+bw*0.2, bwidth=bw*0.6;
+    const top=y(r.v), height=Math.max(2,h-pad.b-top);
+    s+=`<rect x="${x}" y="${top}" width="${bwidth}" height="${height}" rx="3" fill="${r.c||'#2b6cb0'}"/>`;
+    s+=`<text x="${x+bwidth/2}" y="${top-4}" text-anchor="middle" font-weight="600">${esc(r.lab2||fmt(r.v))}</text>`;
+    s+=`<text x="${x+bwidth/2}" y="${h-pad.b+14}" text-anchor="middle">${esc(r.lab)}</text>`;
+    if(r.lab3)s+=`<text x="${x+bwidth/2}" y="${h-pad.b+27}" text-anchor="middle" fill="#8a96a3">${esc(r.lab3)}</text>`;
+  });
+  return s+`</svg>`;
+}
+
+const pages={};
+
+pages.overview=()=>`
+<div class="kpis">
+  <div class="kpi"><div class="lab">Poland, 10-year baseload</div><div class="val" style="color:var(--pl)">EUR 92.7</div><div class="sub">per MWh, 2027-2036 assessment; solar capture EUR 63.5</div></div>
+  <div class="kpi"><div class="lab">Poland, connection freed</div><div class="val" style="color:var(--pl)">80+ GW</div><div class="sub">in six months under the grid act; deposit PLN 30/kW</div></div>
+  <div class="kpi"><div class="lab">Poland, 2026 solar auction</div><div class="val" style="color:var(--pl)">PLN 180-328</div><div class="sub">per MWh against a PLN 389 reference</div></div>
+  <div class="kpi"><div class="lab">Romania, grid before 2032</div><div class="val" style="color:var(--ro)">0 MW</div><div class="sub">offered for 2028-2031 in all ten zones</div></div>
+  <div class="kpi"><div class="lab">Romania, connection right</div><div class="val" style="color:var(--ro)">EUR 136-719k</div><div class="sub">per MW starting price, capacity 2032-2037</div></div>
+  <div class="kpi"><div class="lab">Romania, CfD quota left</div><div class="val" style="color:var(--ro)">~740 MW</div><div class="sub">after three rounds; no fourth round in the register</div></div>
+</div>
+<div class="card"><h3>The read, in three answers</h3>
+  <div class="answer"><h4><span class="pill pl">Poland</span> Enter, and enter now, but not as a solar merchant</h4>
+  <p>Poland is the market where the entry ticket is cheap: connection conditions are being reallocated after the October 2026 deadline, the deposit is PLN 30/kW for the first 100 MW, and more than 80 GW has been released in six months. What has changed is the product. Solar capture is 0.60 of baseload and 21% of solar output lands in negative-price hours, so a solar-only merchant case erodes. Onshore wind earns 0.94 of baseload, the auction reference for wind is higher, and the PPA market is the third largest in Europe. The asset to develop is wind-led, with solar plus storage as the second string.</p></div>
+  <div class="answer ro"><h4><span class="pill ro">Romania</span> Not greenfield, and not on this year's spot</h4>
+  <p>The connection is the scarce thing and it is now priced: zero MW offered before 2032, starting prices of EUR 136,000-719,000/MW, a EUR 20,000/MW bid bond and a 20% connection guarantee. A 50 MW project pays EUR 6.8m to 36m for the right to connect before it buys a panel. The CfD, the one route that made Romanian solar bankable, is nearly exhausted at about 740 MW of quota with no fourth round scheduled, and its strikes sit at the forward capture price (EUR 36.69-45.98 against EUR 40.4 assessed), so it hedges rather than pays. Enter only by buying a live connection position with a commissioning date before the 2032 wall, and only if the case survives forward capture, not the EUR 155/MWh 2026 average.</p></div>
+  <div class="answer"><h4>When, if you can only pick one</h4>
+  <p>Poland first, through 2027: originate or buy early-stage wind and solar-plus-storage, take the connection while conditions are being reissued, and build against a corporate PPA rather than the auction. Romania is a 2027 decision, after the grid auction's first clearing prices and the February 2027 application window show what capacity actually costs; the trigger to move is a portfolio with signed connection contracts and commissioning dates before 2032, at a price that leaves the forward capture case intact.</p></div>
+  ${src(['pl-ppa-pl','pl-grid-released','pl-auction-2026-price','ro-grid-zero','ro-grid-price','ro-cfd-quota'])}
+</div>
+<div class="grid">
+  <div class="card"><h3>Poland: what a MWh earns</h3><div class="hint">EUR per MWh. Baseload and capture are 10-year assessments, not spot.</div>
+    ${bars([{lab:'Baseload',v:92.7,c:'#b23a48',lab2:'92.7'},{lab:'Solar capture',v:63.5,c:'#e59aa4',lab2:'63.5'},{lab:'Wind capture',v:80.4,c:'#c96a76',lab2:'80.4'},{lab:'2026 solar bid low',v:41,c:'#d9a3aa',lab2:'~41'},{lab:'2026 solar bid high',v:74,c:'#d9a3aa',lab2:'~74'}])}
+    <div class="hint">The two bid bars are PLN 180 and PLN 327.77 converted at the November average rate of 4.43 PLN/EUR; they are shown to place the auction against the capture price, not as a published euro figure.</div>
+    ${src(['pl-ppa-pl','pl-auction-2026-price','tge-fx'])}
+  </div>
+  <div class="card"><h3>Romania: the same question</h3><div class="hint">EUR per MWh, 10-year assessment against this year's spot.</div>
+    ${bars([{lab:'Baseload',v:76.0,c:'#2b6cb0',lab2:'76.0'},{lab:'Solar capture',v:40.4,c:'#8fb8dd',lab2:'40.4'},{lab:'Wind capture',v:75.7,c:'#5b8fc4',lab2:'75.7'},{lab:'2026 spot avg',v:155.31,c:'#c9d9ea',lab2:'155.3'}])}
+    <div class="hint">The 2026 average is a realised spot figure and the capture is a forward assessment; they are different measures and are not comparable year on year.</div>
+    ${src(['ro-ppa-pl','ro-dam-2026'])}
+  </div>
+</div>
+<div class="card"><h3>Side by side</h3>
+<table><thead><tr><th></th><th>Poland</th><th>Romania</th></tr></thead><tbody>
+<tr><td>Connection right</td><td>Deposit PLN 30/kW (first 100 MW), 60 PLN/kW above; conditions valid one year</td><td>EUR 136,000-719,000/MW starting price; EUR 20,000/MW bond; 20% guarantee</td></tr>
+<tr><td>Capacity available</td><td>80+ GW released in six months; 4,501 MW published free capacity in five DSO networks</td><td>Zero MW for 2028-2031; 1,566 MW from 2032</td></tr>
+<tr><td>Auction route</td><td>Annual RES auctions; 2026 solar PLN 180-327.77 against a PLN 389 reference</td><td>CfD rounds I-III; about 740 MW of quota left; no round IV scheduled</td></tr>
+<tr><td>Firm capacity payment</td><td>Capacity market, PLN 465.02/kW-yr for 2030; batteries de-rated to 13.39%</td><td>None operating</td></tr>
+<tr><td>Capture, solar / wind</td><td>0.60 / 0.94 of baseload, 12 months to Nov 2026</td><td>EUR 40.4 / 75.7 per MWh, 10-year assessment</td></tr>
+<tr><td>Curtailment</td><td>1,426.7 GWh Jan-Jul 2026, 5.08% of available</td><td>Not published in the sources opened so far</td></tr>
+<tr><td>Entry verdict</td><td><span class="pill ok">Enter now, wind-led</span></td><td><span class="pill warn">No greenfield; buy a connection</span></td></tr>
+</tbody></table>
+${src(['baker','pl-grid-free','ro-grid-bond','ro-no-cm','pl-cm-price','pl-vf-solar','argmax-pl'])}</div>`;
+
+pages.poland=()=>`
+<div class="grid one">
+<div class="card"><h3>Prices and what solar actually earns</h3>
+${factTable(['pl-dam-2026','pl-nov-spot','pl-vf-solar','pl-vf-wind','pl-neg-hours','pl-curtail-2026','pl-curtail-value','pl-pv-cap','pl-wind-cap'])}
+<div class="hint" style="margin-top:8px">Curtailment is the one number that separates Poland from a saturated solar market: 5.08% of available energy in seven months, and only 4.1 GWh of 1,427 GWh was network-constrained. The constraint is the must-run thermal floor, not the wires.</div></div>
+</div>
+<div class="grid">
+<div class="card"><h3>Auction and capacity revenue</h3>${factTable(['pl-auction-2026','pl-auction-2026-price','pl-auction-2026-vol','pl-auction-2025','pl-cm-price','pl-cm-obligation'])}</div>
+<div class="card"><h3>Storage economics</h3>${factTable(['pl-cm-bess','pl-cm-kwd-2030','pl-cm-gas','pl-bess-installed','pl-bess-rev','pl-bess-rev-fall','pl-cm-storage','pl-storage-plan'])}</div>
+</div>
+<div class="grid">
+<div class="card"><h3>Grid: the window</h3>${factTable(['pl-grid-released','pl-grid-lapsed','pl-grid-withdrawals','pl-grid-validity','pl-grid-security','pl-grid-free','pl-queue'])}</div>
+<div class="card"><h3>Offtake and exit</h3>${factTable(['pl-ppa-pl','pl-ppa-count','pl-rtb','pl-invl','pl-wind-setback','pl-cm-nomain'])}</div>
+</div>
+<div class="card"><h3>What would break the Poland case</h3>
+<ul class="list">${state.breakers.filter(b=>b.country==='PL').map(b=>`<li><b>${esc(b.risk)}.</b> ${esc(b.effect)}</li>`).join('')}</ul>
+${src(['modo-pl','wattlas-pl','argmax-pl','pse-uc84'])}</div>`;
+
+pages.romania=()=>`
+<div class="grid one">
+<div class="card"><h3>Prices, and the gap between spot and capture</h3>
+${factTable(['ro-dam-2026','ro-nov-pzu','ro-oct-pzu','ro-spot-peak','ro-capture-nov','ro-ppa-pl'])}
+<div class="hint" style="margin-top:8px">October is the month to keep: spot averaged RON 1,265.96/MWh while the solar capture price was RON 892/MWh, 69.8% of it. A solar case built on the monthly average overstates what solar earns.</div></div>
+</div>
+<div class="grid">
+<div class="card"><h3>The CfD, round by round</h3>${factTable(['ro-cfd-terms','ro-cfd-r1','ro-cfd-r2','ro-cfd-r2w','ro-cfd-r3','ro-cfd-none','ro-cfd-quota','ro-cfd-store'])}</div>
+<div class="card"><h3>Firm capacity and storage</h3>${factTable(['ro-no-cm','ro-bess','ro-storage-aid','ro-storage-call'])}</div>
+</div>
+<div class="grid">
+<div class="card"><h3>Grid: the wall</h3>${factTable(['ro-grid-auction','ro-grid-zero','ro-grid-later','ro-grid-price','ro-grid-bond','ro-grid-auth','ro-grid-fee'])}</div>
+<div class="card"><h3>Paper and pipeline</h3>${factTable(['ro-atr','ro-pipeline','ro-queue','ro-connected','ro-res-share'])}</div>
+</div>
+<div class="card"><h3>What would break the Romania read</h3>
+<ul class="list">${state.breakers.filter(b=>b.country==='RO').map(b=>`<li><b>${esc(b.risk)}.</b> ${esc(b.effect)}</li>`).join('')}</ul>
+${src(['momentum-grid','ariadne-cfd','stg-anre','kyos'])}</div>`;
+
+pages.compare=()=>`
+<div class="card"><h3>Four tests, both countries</h3>
+<table><thead><tr><th>Test</th><th>Poland</th><th>Romania</th><th>Verdict</th></tr></thead><tbody>
+${state.tests.map(t=>`<tr><td><b>${esc(t.test)}</b></td><td>${esc(t.pl)}</td><td>${esc(t.ro)}</td><td>${esc(t.verdict)}</td></tr>`).join('')}
+</tbody></table></div>
+<div class="card"><h3>Revenue routes open to a new project</h3>
+<table><thead><tr><th>Country</th><th>Route</th><th>What it pays</th><th>Status</th><th>Read</th></tr></thead><tbody>
+${state.routes.map(r=>`<tr><td><span class="pill ${r.country==='PL'?'pl':'ro'}">${r.country}</span></td><td><b>${esc(r.route)}</b></td><td>${esc(r.pays)}</td><td>${esc(r.status)}</td><td>${esc(r.read)}</td></tr>`).join('')}
+</tbody></table>
+${src(['pl-auction-2026-price','pl-cm-kwd-2030','ro-cfd-r2','ro-storage-call'])}</div>
+<div class="card"><h3>What decides it, in one table</h3>
+<table><thead><tr><th>Metric</th><th class="num">Poland</th><th class="num">Romania</th><th>Source</th></tr></thead><tbody>
+<tr><td>10-year baseload</td><td class="num">EUR 92.7/MWh</td><td class="num">EUR 76.0/MWh</td><td><a href="${byId('kyos').source_url}" target="_blank" rel="noopener">KYOS</a></td></tr>
+<tr><td>10-year solar capture</td><td class="num">EUR 63.5/MWh</td><td class="num">EUR 40.4/MWh</td><td><a href="${byId('kyos').source_url}" target="_blank" rel="noopener">KYOS</a></td></tr>
+<tr><td>10-year wind capture</td><td class="num">EUR 80.4/MWh</td><td class="num">EUR 75.7/MWh</td><td><a href="${byId('kyos').source_url}" target="_blank" rel="noopener">KYOS</a></td></tr>
+<tr><td>Connection conditions validity</td><td class="num">1 year</td><td class="num">12 months to authorise, or void</td><td><a href="${byId('deloitte').source_url}" target="_blank" rel="noopener">Deloitte</a>, <a href="${byId('stg-anre').source_url}" target="_blank" rel="noopener">STG</a></td></tr>
+<tr><td>Capacity available before 2028</td><td class="num">80+ GW released</td><td class="num">0 MW offered</td><td><a href="${byId('pse-uc84').source_url}" target="_blank" rel="noopener">PSE</a>, <a href="${byId('momentum-grid').source_url}" target="_blank" rel="noopener">Momentum</a></td></tr>
+</tbody></table></div>`;
+
+pages.news=()=>`
+<div class="card"><h3>News log</h3><div class="hint">Newest first. Each item says what happened and why it changes the entry read.</div>
+${state.news.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<div class="news"><div class="d">${esc(x.date)} · <span class="pill ${x.country==='PL'?'pl':'ro'}">${x.country}</span></div><div class="h">${esc(x.headline)}</div><div class="w">${esc(x.what)}</div><div class="y">Why it matters: ${esc(x.why)}</div><div class="src"><a href="${x.source_url}" target="_blank" rel="noopener">${esc(x.source_name)}</a></div></div>`).join('')}</div>`;
+
+pages.cautions=()=>`
+<div class="card"><h3>What would break the read</h3><div class="hint">Named as risks, not buried. Each one has the evidence behind it.</div>
+<table><thead><tr><th>Country</th><th>Risk</th><th>What it would do</th><th>Evidence</th></tr></thead><tbody>
+${state.breakers.map(b=>`<tr><td><span class="pill ${b.country==='PL'?'pl':'ro'}">${b.country}</span></td><td><b>${esc(b.risk)}</b></td><td>${esc(b.effect)}</td><td><a href="${byId(b.fact).source_url}" target="_blank" rel="noopener">${esc(byId(b.fact).source_name)}</a></td></tr>`).join('')}
+</tbody></table></div>
+<div class="card"><h3>Not settled</h3>
+<ul class="list">
+<li>The Romanian curtailment rate is not in this store. The grid reform only took effect in 2026, so published curtailment series are short; it is the next gap to close.</li>
+<li>Polish ready-to-build valuations are from H2 2024. A 2026 benchmark would change how the exit is priced, not whether it exists.</li>
+<li>The 12-month establishment-authorisation deadline could return capacity to the Romanian market before 2032 if legacy holders fail to comply. That is a hypothesis, not a published outcome, and it is the single most valuable thing to watch in 2027.</li>
+<li>Neither country's 2027 auction calendar is published. Poland's RES auctions have run annually; Romania has no fourth CfD round in the register.</li>
+<li>This is an entry read, not a financial model. No project revenue, capex or return is calculated here.</li>
+</ul></div>`;
+
+pages.sources=()=>{
+  const map={};
+  state.facts.forEach(f=>{ (map[f.source_name]=map[f.source_name]||{url:f.source_url,ids:[]}).ids.push(f.id); });
+  return `<div class="card"><h3>Sources</h3><div class="hint">Every figure in the store, grouped by publisher. Checked ${esc(byId('pl-dam-2026').checked)}.</div>
+  <table><thead><tr><th>Publisher</th><th class="num">Figures</th><th>Used for</th></tr></thead><tbody>
+  ${Object.entries(map).map(([k,v])=>`<tr><td><a href="${v.url}" target="_blank" rel="noopener">${esc(k)}</a></td><td class="num">${v.ids.length}</td><td>${esc(v.ids.slice(0,3).map(id=>byId(id).metric).join('; '))}${v.ids.length>3?' …':''}</td></tr>`).join('')}
+  </tbody></table></div>
+  <div class="card"><h3>How the store is built</h3>
+  <p>One row per published figure in <code>facts.json</code>, with the publisher, the URL and the date it was checked. Where a publisher gives a range or a phrase rather than a single number, the phrase is kept in the value and the unit is left blank. No row is our own sum, estimate or projection. The two euro conversions on the overview page are unit conversions at a published exchange rate and are labelled as such.</p>
+  <p>News in <code>news.json</code>, revenue routes in <code>routes.json</code>, the four tests in <code>tests.json</code> and the breakers in <code>breakers.json</code>. The Excel copy carries the same rows, one sheet per country plus Compare, Routes, News and Sources.</p></div>`;
+};
+
+const nav=[
+  ['Overview','overview'],['Poland','poland'],['Romania','romania'],['Compare','compare'],['News log','news'],['Cautions','cautions'],['Sources','sources']
+];
+function go(k){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  $('#title').textContent=nav.find(x=>x[1]===k)[0];
+  $('#view').innerHTML=pages[k]();
+  window.scrollTo(0,0);
+}
+function boot(){
+  $('#nav').innerHTML='<div class="grp">Read</div>'+nav.slice(0,3).map(([t,k])=>`<button data-k="${k}">${t}</button>`).join('')
+    +'<div class="grp">Evidence</div>'+nav.slice(3).map(([t,k])=>`<button data-k="${k}">${t}</button>`).join('');
+  document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.k));
+  go('overview');
+}
+load().then(boot).catch(e=>{ $('#view').innerHTML='<div class="card">Could not load the store: '+esc(e.message)+'</div>'; });
+</script>
+</body>
+</html>
