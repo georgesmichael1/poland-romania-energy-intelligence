@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "updated": "2026-12-14T08:20:00+02:00"
+ },
+ "breakers": [
+  {
+   "country": "PL",
+   "risk": "Coal leaves the capacity market after 2028 and gas prices fall",
+   "effect": "Wholesale and capture prices could fall just as a 2027-vintage project starts earning; a merchant case built on 2026 spot would not survive it.",
+   "evidence": "Modo Energy central case; Polish day-ahead began tracking gas from April 2026.",
+   "fact": "pl-ppa-pl"
+  },
+  {
+   "country": "PL",
+   "risk": "Solar capture and curtailment keep deteriorating",
+   "effect": "Value factor 0.60 and 5.08% curtailment with solar compounding at about 17% a year; a solar-only merchant case erodes each year.",
+   "evidence": "Wattlas value factors to Nov 2026; argmax curtailment to Jul 2026.",
+   "fact": "pl-vf-solar"
+  },
+  {
+   "country": "PL",
+   "risk": "The grid act makes connection abundant",
+   "effect": "If 80 GW of released capacity turns into 80 GW of buildable projects, development margin compresses and RTB prices fall toward buyer expectations.",
+   "evidence": "PSE six-month review, 1 Dec 2026.",
+   "fact": "pl-grid-released"
+  },
+  {
+   "country": "PL",
+   "risk": "Auction volumes stay small and prices stay low",
+   "effect": "Two of seven auctions resolving and solar clearing at PLN 180-327 means the CfD cannot carry a project on its own.",
+   "evidence": "URE 2025 and 2026 auction results.",
+   "fact": "pl-auction-2026"
+  },
+  {
+   "country": "RO",
+   "risk": "The connection right costs more than the plant",
+   "effect": "At EUR 136,000-719,000/MW for capacity arriving 2032 or later, the right to connect can exceed the cost of the asset in the most expensive zones.",
+   "evidence": "Transelectrica starting prices, November 2026 auction.",
+   "fact": "ro-grid-price"
+  },
+  {
+   "country": "RO",
+   "risk": "Forward capture, not spot, is the revenue case",
+   "effect": "Solar capture is assessed at EUR 40.4/MWh over 2027-2036 while 2026 spot averaged EUR 155; a case built on spot overstates revenue several times over.",
+   "evidence": "KYOS June 2026 assessment against OPCOM 2026 averages.",
+   "fact": "ro-ppa-pl"
+  },
+  {
+   "country": "RO",
+   "risk": "No CfD headroom and no fourth round",
+   "effect": "About 740 MW of quota remains and no round is scheduled, so new solar is merchant-only.",
+   "evidence": "ICLG Romania 2027; OPCOM register as of 25 Nov 2026.",
+   "fact": "ro-cfd-quota"
+  },
+  {
+   "country": "RO",
+   "risk": "The 12-month authorisation cliff frees capacity before 2032",
+   "effect": "If legacy ATR holders miss the establishment-authorisation deadline, capacity may return to the market earlier than the auction calendar implies. This is a hypothesis to test, not a published fact.",
+   "evidence": "ANRE Order 15/2026 and the 12-month rule.",
+   "fact": "ro-grid-auth"
+  }
+ ]
+}
